@@ -2259,7 +2259,15 @@ def soft_empty_cache(force=False):
         torch.mlu.empty_cache()
     elif torch.cuda.is_available():
         torch.cuda.synchronize()
-        torch.cuda.empty_cache()
+        # RX 580 / Polaris (gfx803): ROCclr in the patched ROCm 10.1 stack aborts
+        # ("Memobj map does not have ptr: 0x0") when empty_cache() releases cached
+        # blocks; PyTorch's caching allocator reuses them safely without this call.
+        try:
+            gfx803 = "gfx803" in (torch.cuda.get_arch_list() or [])
+        except Exception:
+            gfx803 = False
+        if not gfx803:
+            torch.cuda.empty_cache()
         torch.cuda.ipc_collect()
 
 def unload_all_models():
