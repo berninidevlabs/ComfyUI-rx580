@@ -126,6 +126,7 @@ Modelos grandes (SDXL/Flux) podem exigir `COMFYUI_RX580_CHUNKED_SDPA=1` e resolu
 - **`No CUDA GPUs are available` / `hsa_init failed with 1000`**: você está usando o ComfyUI Desktop/ROCm 7.x. Use este fork via `./rx580/start.sh`.
 - **Permissão negada em `/dev/dri/renderD128`**: confirme `groups` contém `render` e `video`; relogue após `usermod`.
 - **Segfault ao carregar checkpoint (`comfy_aimdo`)**: não passe `--enable-dynamic-vram`; o patch em `main.py` já desabilita DynamicVRAM para `gfx803`.
+- **Abort após gerar (`Memobj map does not have ptr: 0x0` em `torch.cuda.empty_cache`)**: o patch em `comfy/model_management.py` já evita `empty_cache()` em `gfx803` (ROCclr do ROCm 10.1 patchado aborta ao liberar blocos; o alocador de cache do PyTorch reutiliza-os com segurança).
 - **Erro de import circular `gfx803_ops.install_sdpa`**: não defina `GFX803_SDPA_AUTOLOAD=1` no ambiente; use `COMFYUI_RX580_CHUNKED_SDPA=1` (aplicado após o import do torch).
 
 ## Créditos e licenças
