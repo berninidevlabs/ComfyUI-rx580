@@ -94,6 +94,25 @@ Para continuar 100% offline, use apenas nós locais (`CheckpointLoaderSimple`, `
 `KSampler`, `VAEDecode`, `SaveImage`, LoRA/ControlNet salvos em `~/ComfyUI-Shared/models`) e
 **evite os nós "API" / "Comfy API Nodes"**, que dependem de serviços externos e chave.
 
+## Vídeo local (teste com a maçã, sem API externa)
+
+Usando a imagem SD 1.5 já gerada, é possível testar o **pipeline nativo de vídeo do ComfyUI**
+(`LoadImage → CreateVideo → SaveVideo`) sem baixar nenhum modelo ou depender de API:
+
+1. Gere o loop animado local (PIL, 36 quadros @ 12 fps, 3 s, zoom/inclinação suave):
+   ```bash
+   python3 rx580/scripts/make_apple_loop.py
+   ```
+   Saída: `~/ComfyUI-Shared/input/apple_spin_loop.webp`.
+2. No ComfyUI, carregue **`rx580/workflows/apple-video-local-rx580.json`**
+   (ou **Workflows → Apple Video Local RX580**) e clique em **Run**.
+
+**Resultado verificado:** `~/ComfyUI-Shared/output/apple-rx580-local_00001_.mp4`,
+H.264, 512×512, 12 fps, 36 quadros, 3,0 s, gerado em ~2 s pela RX 580.
+
+> Nota: a animação é um movimento de câmera/rotação local sobre a imagem da maçã, não difusão de vídeo por IA.
+> Para vídeo gerado por IA (AnimateDiff / SVD / LTX-Video) seria necessário baixar módulos de movimento adicionais.
+
 ## Desempenho verificado (RX 580 2048SP, 8 GB)
 
 - `cuda:0 AMD Radeon RX 580 2048SP : native`, `torch 2.15.0+gfx803`, `gfx803`.

@@ -1,0 +1,59 @@
+{
+  "last_node_id": 3,
+  "last_link_id": 2,
+  "nodes": [
+    {
+      "id": 1,
+      "type": "LoadImage",
+      "pos": [60, 80],
+      "size": [315, 300],
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {"name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0},
+        {"name": "MASK", "type": "MASK", "links": null, "slot_index": 1}
+      ],
+      "properties": {"Node name for S&R": "LoadImage"},
+      "widgets_values": ["apple_spin_loop.webp"]
+    },
+    {
+      "id": 2,
+      "type": "CreateVideo",
+      "pos": [440, 80],
+      "size": [315, 160],
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [
+        {"name": "images", "type": "IMAGE", "link": 1},
+        {"name": "audio", "type": "AUDIO", "link": null}
+      ],
+      "outputs": [{"name": "VIDEO", "type": "VIDEO", "links": [2], "slot_index": 0}],
+      "properties": {"Node name for S&R": "CreateVideo"},
+      "widgets_values": [12, "auto", "sRGB", "auto", "none"]
+    },
+    {
+      "id": 3,
+      "type": "SaveVideo",
+      "pos": [820, 80],
+      "size": [330, 110],
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [{"name": "video", "type": "VIDEO", "link": 2}],
+      "outputs": [],
+      "properties": {"Node name for S&R": "SaveVideo"},
+      "widgets_values": ["apple-rx580-local", "auto", "auto"]
+    }
+  ],
+  "links": [
+    [1, 1, 0, 2, 0, "IMAGE"],
+    [2, 2, 0, 3, 0, "VIDEO"]
+  ],
+  "groups": [],
+  "config": {},
+  "extra": {},
+  "version": 0.4
+}
