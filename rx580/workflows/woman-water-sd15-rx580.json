@@ -30,7 +30,7 @@
       "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
       "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4], "slot_index": 0}],
       "properties": {"Node name for S&R": "CLIPTextEncode"},
-      "widgets_values": ["cinematic photorealistic photo of an adult woman rising out of calm turquoise water, tossing her long wet dark hair backward, hair streaming in mid-air with flying water droplets, water cascading off shoulders, soaked white linen dress, dynamic upward motion, motion blur on hair and splashes, ripples, golden hour backlight, 85mm lens, sharp face, detailed skin, film grain"]
+      "widgets_values": ["photorealistic cinematic shot of a beautiful adult woman with light tan fair skin and long straight dark hair rising out of clear water, tossing her wet hair back, fine water droplets and spray suspended in mid-air, glossy straight hair strands whipping with splash arcs, rivulets cascading off shoulders, concentric ripples and caustics, fluid dynamic motion, shallow depth of field, golden hour backlight, 85mm lens, natural skin texture, film grain"]
     },
     {
       "id": 3,
@@ -43,7 +43,7 @@
       "inputs": [{"name": "clip", "type": "CLIP", "link": 3}],
       "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [5], "slot_index": 0}],
       "properties": {"Node name for S&R": "CLIPTextEncode"},
-      "widgets_values": ["nude, naked, topless, deformed, bad anatomy, extra limbs, distorted face, blurry, low quality, static, stiff hair, cartoon, CGI, watermark, text, plastic skin"]
+      "widgets_values": ["nude, topless, deformed, bad anatomy, extra limbs, distorted face, blurry, low quality, stiff hair, static, cartoon, CGI, watermark, text, plastic skin, oversaturated, fake droplets"]
     },
     {
       "id": 4,

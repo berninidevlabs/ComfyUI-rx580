@@ -110,7 +110,22 @@ Usando a imagem SD 1.5 já gerada, é possível testar o **pipeline nativo de v�
 **Resultado verificado:** `~/ComfyUI-Shared/output/apple-rx580-local_00001_.mp4`,
 H.264, 512×512, 12 fps, 36 quadros, 3,0 s, gerado em ~2 s pela RX 580.
 
-> Nota: a animação é um movimento de câmera/rotação local sobre a imagem da maçã, não difusão de vídeo por IA.
+### Prompt refinado (mulher morena clara saindo da água)
+
+Salvo em `rx580/workflows/woman-water-sd15-rx580.json` (**Workflows → Mulher na água (SD1.5)**):
+
+```
+photorealistic cinematic shot of a beautiful adult woman with light tan fair skin and long straight dark hair rising out of clear water, tossing her wet hair back, fine water droplets and spray suspended in mid-air, glossy straight hair strands whipping with splash arcs, rivulets cascading off shoulders, concentric ripples and caustics, fluid dynamic motion, shallow depth of field, golden hour backlight, 85mm lens, natural skin texture, film grain
+```
+
+Negativo: `nude, topless, deformed, bad anatomy, extra limbs, distorted face, blurry, low quality, stiff hair, static, cartoon, CGI, watermark, text, plastic skin, oversaturated, fake droplets`
+
+Para **partículas de água animadas** (gotas com motion blur, spray e névoa, simuladas com física
+parabólica em loop de 3 s), rode `python3 rx580/scripts/water_particles.py [imagem] [webp]` e depois
+carregue `rx580/workflows/woman-water-particles-video-rx580.json`
+(**Workflows → Mulher na água - Partículas RX580**). Saída verificada: H.264 512×512, 12 fps, 36 quadros.
+
+> Nota: a animação é um movimento de câmera/rotação local sobre a imagem, não difusão de vídeo por IA.
 > Para vídeo gerado por IA (AnimateDiff / SVD / LTX-Video) seria necessário baixar módulos de movimento adicionais.
 
 ## Desempenho verificado (RX 580 2048SP, 8 GB)
