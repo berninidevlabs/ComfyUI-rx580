@@ -15,7 +15,7 @@ if [ ! -f "$RUNTIME_REPO/rocm/rocm-run" ]; then
     echo "Execute primeiro: $PROJECT_ROOT/rx580/install.sh" >&2
     exit 1
 fi
-if [ ! -x "$VENV/bin/python" ]; then
+if [ ! -f "$VENV/pyvenv.cfg" ]; then
     echo "Ambiente virtual não encontrado em $VENV" >&2
     echo "Execute primeiro: $PROJECT_ROOT/rx580/install.sh" >&2
     exit 1
