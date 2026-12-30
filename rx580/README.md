@@ -76,6 +76,24 @@ Variáveis opcionais:
 
 Argumentos extras são repassados ao `main.py`, por exemplo `./rx580/start.sh --cpu` ou `--port 8190`.
 
+## Modelo local (sem API externa)
+
+O fork não versiona pesos de modelos (por tamanho), mas a instalação usa **um único checkpoint local**:
+**Stable Diffusion 1.5 — `v1-5-pruned-emaonly.safetensors` (~4,0 GB)** em `~/ComfyUI-Shared/models/checkpoints/`.
+Ele contém **U-Net + CLIP + VAE no mesmo arquivo**: carrega uma vez do disco e gera **100% local**, sem chave de API, sem internet e sem baixar nada na hora de gerar.
+
+Workflow pronto para carregar na interface: [`rx580/workflows/sd15-local-rx580.json`](workflows/sd15-local-rx580.json)
+(também copiado para `user/default/workflows/SD15 Local RX580.json` pelo instalador local).
+No ComfyUI: **Workflows → SD15 Local RX580 → Run** (512×512, 20 passos, `dpmpp_2m`/`karras`, seed fixa 42).
+
+**Teste offline verificado** (namespace de rede sem acesso externo + `HF_HUB_OFFLINE=1`):
+`cuda:0 AMD Radeon RX 580 2048SP : native`, SD 1.5 512×512 em **32 s**, imagem coerente salva como
+`sd15-rx580-local_00001_.png` em `~/ComfyUI-Shared/output/`.
+
+Para continuar 100% offline, use apenas nós locais (`CheckpointLoaderSimple`, `CLIPTextEncode`,
+`KSampler`, `VAEDecode`, `SaveImage`, LoRA/ControlNet salvos em `~/ComfyUI-Shared/models`) e
+**evite os nós "API" / "Comfy API Nodes"**, que dependem de serviços externos e chave.
+
 ## Desempenho verificado (RX 580 2048SP, 8 GB)
 
 - `cuda:0 AMD Radeon RX 580 2048SP : native`, `torch 2.15.0+gfx803`, `gfx803`.
