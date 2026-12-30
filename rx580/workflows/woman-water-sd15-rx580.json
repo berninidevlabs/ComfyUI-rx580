@@ -30,7 +30,7 @@
       "inputs": [{"name": "clip", "type": "CLIP", "link": 2}],
       "outputs": [{"name": "CONDITIONING", "type": "CONDITIONING", "links": [4], "slot_index": 0}],
       "properties": {"Node name for S&R": "CLIPTextEncode"},
-      "widgets_values": ["photorealistic cinematic shot of a beautiful adult woman with light tan fair skin and long straight dark hair rising out of clear water, tossing her wet hair back, fine water droplets and spray suspended in mid-air, glossy straight hair strands whipping with splash arcs, rivulets cascading off shoulders, concentric ripples and caustics, fluid dynamic motion, shallow depth of field, golden hour backlight, 85mm lens, natural skin texture, film grain"]
+      "widgets_values": ["photorealistic cinematic waist-up portrait of a beautiful adult woman with warm light tan olive skin and long straight dark wet hair, rising out of crystal clear turquoise water, tossing her hair backward, glossy straight hair strands whipped by motion, fine water droplets and delicate spray suspended in golden backlight, individual rivulets running down her shoulders, concentric ripples and caustics on the water surface, realistic fluid splash, shallow depth of field, 85mm lens, natural skin texture, pores, film grain"]
     },
     {
       "id": 3,

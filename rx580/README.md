@@ -115,18 +115,39 @@ H.264, 512×512, 12 fps, 36 quadros, 3,0 s, gerado em ~2 s pela RX 580.
 Salvo em `rx580/workflows/woman-water-sd15-rx580.json` (**Workflows → Mulher na água (SD1.5)**):
 
 ```
-photorealistic cinematic shot of a beautiful adult woman with light tan fair skin and long straight dark hair rising out of clear water, tossing her wet hair back, fine water droplets and spray suspended in mid-air, glossy straight hair strands whipping with splash arcs, rivulets cascading off shoulders, concentric ripples and caustics, fluid dynamic motion, shallow depth of field, golden hour backlight, 85mm lens, natural skin texture, film grain
+photorealistic cinematic waist-up portrait of a beautiful adult woman with warm light tan olive skin and long straight dark wet hair, rising out of crystal clear turquoise water, tossing her hair backward, glossy straight hair strands whipped by motion, fine water droplets and delicate spray suspended in golden backlight, individual rivulets running down her shoulders, concentric ripples and caustics on the water surface, realistic fluid splash, shallow depth of field, 85mm lens, natural skin texture, pores, film grain
 ```
 
 Negativo: `nude, topless, deformed, bad anatomy, extra limbs, distorted face, blurry, low quality, stiff hair, static, cartoon, CGI, watermark, text, plastic skin, oversaturated, fake droplets`
 
-Para **partículas de água animadas** (gotas com motion blur, spray e névoa, simuladas com física
-parabólica em loop de 3 s), rode `python3 rx580/scripts/water_particles.py [imagem] [webp]` e depois
-carregue `rx580/workflows/woman-water-particles-video-rx580.json`
+Para **partículas de água animadas** (gotas emitidas do arco cabelo/ombros com trajetória parabólica e
+rastro de motion blur, névoa/spray e ondulações na superfície, em loop de 3 s), rode
+`python3 rx580/scripts/water_particles.py [imagem-ou-animacao] [webp] [seed]` e depois carregue
+`rx580/workflows/woman-water-particles-video-rx580.json`
 (**Workflows → Mulher na água - Partículas RX580**). Saída verificada: H.264 512×512, 12 fps, 36 quadros.
 
-> Nota: a animação é um movimento de câmera/rotação local sobre a imagem, não difusão de vídeo por IA.
-> Para vídeo gerado por IA (AnimateDiff / SVD / LTX-Video) seria necessário baixar módulos de movimento adicionais.
+### AnimateDiff (movimento real por IA)
+
+O custom node `ComfyUI-AnimateDiff-Evolved` e o módulo `mm_sd_v15_v2.ckpt` (~1,8 GB, em
+`~/ComfyUI-Shared/models/animatediff_models/`) estão instalados. Para reproduzir em outro clone:
+
+```bash
+git clone --depth 1 https://github.com/Kosinkadink/ComfyUI-AnimateDiff-Evolved.git custom_nodes/ComfyUI-AnimateDiff-Evolved
+curl -L -o ~/ComfyUI-Shared/models/animatediff_models/mm_sd_v15_v2.ckpt \
+  https://huggingface.co/guoyww/animatediff/resolve/main/mm_sd_v15_v2.ckpt
+```
+
+O workflow
+`rx580/workflows/woman-water-animatediff-rx580.json`
+(**Workflows → Mulher na água - AnimateDiff RX580**) anima a imagem base com SD 1.5 + AnimateDiff:
+8 quadros, `dpmpp_2m/karras`, 12 passos, `denoise=0.45`, `context_length=8` — ~4 min na RX 580.
+Depois rode `water_particles.py` sobre o MP4 convertido para WebP animado para somar as gotas e
+ondulações, e exporte com `woman-water-final-rx580.json` (3 s, 36 quadros).
+
+> Atenção (gfx803): o ROCclr do ROCm 10.1 patchado corrompe o contexto da GPU quando se executa
+> AnimateDiff e outro prompt no **mesmo processo**. Rode o AnimateDiff com **uma única instância**
+> do ComfyUI ativa e reinicie `./rx580/start.sh` depois de gerar o vídeo. Não rode duas instâncias
+> simultaneamente na mesma RX 580 de 8 GB.
 
 ## Desempenho verificado (RX 580 2048SP, 8 GB)
 

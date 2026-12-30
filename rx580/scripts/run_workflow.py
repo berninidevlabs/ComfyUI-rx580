@@ -44,6 +44,14 @@ for n in wf["nodes"]:
                     "chroma_subsampling": w[3], "codec": w[4]})
     elif t == "SaveVideo":
         inp.update({"filename_prefix": w[0], "format": w[1], "codec": w[2]})
+    elif t == "VAEEncode":
+        pass
+    elif t == "RepeatLatentBatch":
+        inp["amount"] = w[0]
+    elif t == "ADE_AnimateDiffLoaderWithContext":
+        inp.update({"model_name": w[0], "beta_schedule": w[1]})
+    elif t == "ADE_StandardUniformContextOptions":
+        inp.update({"context_length": w[0], "context_stride": w[1], "context_overlap": w[2]})
     prompt[str(n["id"])] = {"class_type": t, "inputs": inp}
 
 req = urllib.request.Request(API + "/api/prompt",
