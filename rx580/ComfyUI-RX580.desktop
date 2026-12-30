@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ComfyUI (RX 580 gfx803)
+Comment=ComfyUI acelerado na RX 580 via ROCm 10.1 + PyTorch 2.15
+Exec=@EXEC@
+Path=@PATH@
+Terminal=true
+Categories=Graphics;Development;

@@ -1,3 +1,18 @@
+> [!IMPORTANT]
+> **This is `ComfyUI-rx580`**, a fork of [Comfy-Org/ComfyUI](https://github.com/Comfy-Org/ComfyUI) adapted for **AMD RX 400/500 (Polaris / `gfx803`)** GPUs on Linux, using the community [minpeter/rocm-gfx803](https://github.com/minpeter/rocm-gfx803) ROCm 10.1 + PyTorch 2.15 rootfs (Docker-free chroot).
+>
+> **Português:** veja **[rx580/README.md](rx580/README.md)** para instalação, uso, desempenho e créditos.
+> **English:** see **[rx580/README.md](rx580/README.md)** for quickstart and credits.
+>
+> ```bash
+> ./rx580/install.sh   # one-time setup (~17 GB download)
+> ./rx580/start.sh     # launches at http://127.0.0.1:8188 on the RX 580
+> ```
+>
+> All original ComfyUI code and license below belong to **Comfy Org** and upstream contributors; the gfx803 fixes live in `main.py` and `rx580/`.
+
+---
+
 <div align="center">
 
 # ComfyUI

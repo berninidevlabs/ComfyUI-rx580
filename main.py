@@ -283,13 +283,38 @@ import comfy.memory_management
 import comfy.model_patcher
 
 
+def is_gfx803():
+    """Detect Polaris / GCN 4 (RX 400/500, e.g. RX 580) running on the gfx803 stack."""
+    try:
+        return "gfx803" in (torch.cuda.get_arch_list() or [])
+    except Exception:
+        return False
+
+
 def dynamic_vram_supported():
+    # RX 580 / Polaris (gfx803) runs on the community ROCm 10.1 + PyTorch 2.15 stack.
+    # comfy-aimdo's DynamicVRAM host-buffer segfaults on this GPU, so keep the legacy
+    # ModelPatcher even if ROCm/flags would otherwise enable DynamicVRAM.
+    if is_gfx803():
+        logging.warning("gfx803 (Polaris) detected: DynamicVRAM disabled (comfy-aimdo segfault on gfx803)")
+        return False
     if comfy.model_management.is_nvidia():
         return True
     if comfy.model_management.is_amd():
         if comfy.model_management.rocm_version >= (7, 14):
             return True
     return False
+
+
+# Optional low-VRAM attention path for Polaris. Enable with COMFYUI_RX580_CHUNKED_SDPA=1
+# for large latents/resolutions; off by default since SD 1.5 works without it.
+if os.environ.get("COMFYUI_RX580_CHUNKED_SDPA", "0") == "1" and is_gfx803():
+    try:
+        import gfx803_ops
+        gfx803_ops.install_sdpa(half=True)
+        logging.info("gfx803: chunked SDPA enabled")
+    except Exception as e:
+        logging.warning(f"gfx803: chunked SDPA unavailable: {e}")
 
 
 if args.enable_dynamic_vram or (enables_dynamic_vram() and dynamic_vram_supported()):
